@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Substack Feed Purge</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <h1>Substack Feed Purge</h1>
+  <p class="muted">Stay logged in to substack.com in this browser. Nothing is unsubscribed until you press <b>Unsubscribe selected</b>.</p>
+
+  <section>
+    <h2>1. Scan your subscriptions</h2>
+    <button id="scan">Scan</button>
+    <label><input type="checkbox" id="withPosts" checked> Read recent post titles too (slower, more accurate)</label>
+    <div id="scanStatus" class="status"></div>
+  </section>
+
+  <section>
+    <h2>2. Review</h2>
+    <details>
+      <summary>Edit topic keywords</summary>
+      <p class="muted">One keyword or phrase per line. Publications are labelled by whichever topic matches most.</p>
+      <div id="kwEditors" class="kw"></div>
+      <p>Purge topics: <span id="purgeTopics"></span></p>
+      <button id="saveKw">Save and re-label</button>
+      <button id="resetKw" class="secondary">Reset to defaults</button>
+    </details>
+    <div class="toolbar">
+      <span id="counts"></span>
+      <button id="selectPurge" class="secondary">Tick all purge topics</button>
+      <button id="selectNone" class="secondary">Untick all</button>
+      <select id="filter">
+        <option value="all">Show all</option>
+        <option value="checked">Show ticked</option>
+        <option value="unchecked">Show unticked</option>
+      </select>
+    </div>
+    <table>
+      <thead><tr><th></th><th>Publication</th><th>Label</th><th>Why</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="4" class="muted">Scan to see your subscriptions.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. Teach it how Substack unsubscribes (once)</h2>
+    <ol class="muted">
+      <li>Press <b>Start teaching</b>.</li>
+      <li>In another tab, unsubscribe from <b>one</b> publication on the list the normal way (e.g. substack.com/settings, or the publication's page).</li>
+      <li>Come back and press <b>Stop teaching</b>. The tool finds that request and turns it into a template.</li>
+    </ol>
+    <button id="teach">Start teaching</button>
+    <div id="teachStatus" class="status"></div>
+    <pre id="template"></pre>
+  </section>
+
+  <section>
+    <h2>4. Unsubscribe in bulk</h2>
+    <button id="dryRun" class="secondary">Dry run (show requests only)</button>
+    <button id="apply" class="danger">Unsubscribe selected</button>
+    <button id="stop" class="secondary">Stop</button>
+    <pre id="log"></pre>
+    <button id="exportRemoved" class="secondary">Download list of what was removed</button>
+  </section>
+</main>
+<script src="classify.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

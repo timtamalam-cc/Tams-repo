@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Substack Feed Purge",
+  "version": "0.1.0",
+  "description": "Bulk-unsubscribe from Substack publications by topic (e.g. AI, politics) so your feed shifts to what you want.",
+  "permissions": ["storage", "webRequest", "scripting", "tabs"],
+  "host_permissions": ["https://substack.com/*", "https://*.substack.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Substack Feed Purge" }
+}
